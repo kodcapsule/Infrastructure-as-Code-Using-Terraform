@@ -5,7 +5,6 @@
 *.tfstate
 *.tfstate.*
 *.tfstate.backup
-*.lock.hcl
 server.tfstate
 
 # Crash log files
@@ -45,3 +44,8 @@ terraform.rc
 # Optional: ignore plan files saved before destroying Terraform configuration
 # Uncomment the line below if you want to ignore planout files.
 # planout
+
+# Saved plans and plan archives
+*.tfplan
+tfplan
+testplan
