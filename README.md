@@ -108,7 +108,7 @@ Before you begin, make sure you have the following installed and configured:
 
 ### Week 4 – CI/CD & Drift Detection
 
-📁 [`Week-4  CI-CD Drift Detection`](./Week-4%20%20CI-CD%20Drift%20Detection/)
+📁 [`Week-4 CI-CD Drift Detection`](./Week-4%20CI-CD%20Drift%20Detection/)
 
 **What You'll Learn:**
 - Integrating Terraform into CI/CD pipelines (GitHub Actions)
@@ -254,7 +254,7 @@ Infrastructure-as-Code-Using-Terraform/
 ├── Week-1 introduction to Iac With Terraform/
 ├── Week-2 State Management/
 ├── Week-3 Modules/
-├── Week-4  CI-CD Drift Detection/
+├── Week-4 CI-CD Drift Detection/
 ├── Week-5 Terraform Cloud & Spacelift/
 │
 ├── .gitignore
