@@ -1,12 +1,12 @@
 variable "region" {
   type        = string
   default     = "us-east-1"
-  description = " the region to deploy the infra"
+  description = "The AWS region to deploy the infrastructure to."
 
 }
 
 variable "instance_type" {
   type        = string
   default     = "t2.micro"
-  description = "ec2 instance type"
+  description = "EC2 instance type."
 }

@@ -2,6 +2,8 @@
 # This Terraform configuration file sets up an AWS EC2 instance using the latest Amazon Linux 2023 AMI.
 
 terraform {
+  required_version = ">= 1.10.0"
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
