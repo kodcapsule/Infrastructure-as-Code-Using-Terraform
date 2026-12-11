@@ -21,7 +21,7 @@ By the end of this lab you will understand:
 ```bash
 Lab2A/
 ├── main.tf         # EC2 instance + S3 bucket + DynamoDB table for state
-├── variabes.tf      # Input variables (region, instance_type)
+├── variables.tf      # Input variables (region, instance_type)
 ├── outputs.tf       # Output values (instance IP and ID)
 └── backend.tf       # Remote backend configuration (commented out initially)
 ```
@@ -61,7 +61,7 @@ resource "aws_dynamodb_table" "dynamodb_lock" {
 
 > ⚠️ S3 bucket names are globally unique across **all** AWS accounts. If `s3-state-backend-terraform-lab-101` is already taken, rename it in `main.tf` (and later in `backend.tf`) before continuing.
 
-Open `variabes.tf` and `outputs.tf` to confirm the region/instance type variables and the outputs you'll see after `apply`.
+Open `variables.tf` and `outputs.tf` to confirm the region/instance type variables and the outputs you'll see after `apply`.
 
 Open `backend.tf`. You'll see the remote backend block is **commented out** — this is intentional, and you'll enable it later in the lab:
 
@@ -176,7 +176,7 @@ While Terraform is applying, you'll briefly see a lock item appear with your ope
 
 ### Step 9: Make a change and confirm remote state updates
 
-Try changing `instance_type` in `variabes.tf`, then:
+Try changing `instance_type` in `variables.tf`, then:
 
 ```bash
 terraform plan

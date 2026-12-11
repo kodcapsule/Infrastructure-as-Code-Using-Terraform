@@ -51,8 +51,8 @@ resource "aws_s3_bucket_public_access_block" "example" {
 # ===============================================================
 
 module "compute" {
-  source        = "./modules/compute"  
-  # instance_type = var.instance_type
+  source        = "./modules/compute"
+  instance_type = var.instance_type
 }
 
 

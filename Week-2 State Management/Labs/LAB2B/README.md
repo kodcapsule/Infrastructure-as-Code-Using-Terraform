@@ -23,22 +23,22 @@ LAB2B/
 │   └── environment/
 │       ├── dev/
 │       │   ├── main.tf
-│       │   ├── variabes.tf
+│       │   ├── variables.tf
 │       │   ├── outputs.tf
 │       │   └── backend.tf
 │       ├── staging/
 │       │   ├── main.tf
-│       │   ├── variabes.tf
+│       │   ├── variables.tf
 │       │   ├── outputs.tf
 │       │   └── backend.tf
 │       └── prod/
 │           ├── main.tf
-│           ├── variabes.tf
+│           ├── variables.tf
 │           ├── outputs.tf
 │           └── backend.tf
 └── workspaces/
     ├── main.tf
-    ├── variabes.tf
+    ├── variables.tf
     ├── outputs.tf
     └── backend.tf
 ```

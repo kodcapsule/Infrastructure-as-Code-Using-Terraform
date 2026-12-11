@@ -59,7 +59,7 @@ Using **one** of the two strategies from Lab 2B, produce a working `dev`, `stagi
 
 **Option A — File layout**
 - Create `environment/dev/`, `environment/staging/`, `environment/prod/` directories
-- Each has its own `main.tf`, `variabes.tf`, `outputs.tf`, and `backend.tf`
+- Each has its own `main.tf`, `variables.tf`, `outputs.tf`, and `backend.tf`
 - Each points at a distinct S3 bucket and/or distinct state key so the three state files never collide
 
 **Option B — Workspaces**

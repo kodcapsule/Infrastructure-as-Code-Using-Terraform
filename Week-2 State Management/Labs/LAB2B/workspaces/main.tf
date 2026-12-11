@@ -29,6 +29,14 @@ resource "aws_instance" "web-1" {
   ami           = data.aws_ami.amazon_linux_2023.id
   instance_type = var.instance_type
 
+  metadata_options {
+    http_tokens = "required" # enforce IMDSv2
+  }
+
+  root_block_device {
+    encrypted = true
+  }
+
   tags = {
     Name = "Terraform-Lab-Instance-dev"
   }
