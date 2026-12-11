@@ -272,22 +272,6 @@ Infrastructure-as-Code-Using-Terraform/
 
 ---
 
-## Slides
-
-Editable decks, rebuilt from the original PDFs with the corrections listed in the commit history. The links open the decks on claude.ai and are private until the owner shares them.
-
-| Week | Deck |
-|------|------|
-| 1 | [Introduction to IaC and Terraform](https://claude.ai/artifact/KWmMRMKGPemMxmesMZtaA9) · [Lab 1B: Basic VPC](https://claude.ai/artifact/7eq9Zu2be4sJSCUBkpBAbx) |
-| 2 | [State Management and Environment Separation](https://claude.ai/artifact/UWffQAJQEa6iUabnLcTnf3) |
-| 3 | [Modules, Refactoring and Tips](https://claude.ai/artifact/EWeispvqoDSD8SANMzHFjj) · [Publishing to the Registry](https://claude.ai/artifact/VgdCq1MKs4q6pSHsKaaodU) · [Lab 3A: EC2 Module](https://claude.ai/artifact/A1Vamdr28oYLTbrhmBeR3q) |
-| 4 | [CI/CD, Drift Detection and Provider Auth](https://claude.ai/artifact/2FaHigE4WSQrt5XmzJ8XJz) · [Security in IaC Pipelines](https://claude.ai/artifact/CgJdMncGyRFg7SQNy4D3Qi) |
-| 5 | [HCP Terraform and Spacelift](https://claude.ai/artifact/Vh7PPfQohgSsb9N8M6oJ1T) |
-
-PDF copies of every revised deck are in each week's `Slides/Revised/` folder (static renders of the decks above). The original PDFs remain untouched in each week's `Slides/` folder.
-
----
-
 ## Resources & Books
 
 The `Books/` directory contains curated reading materials to complement the weekly labs. Additional recommended resources:
