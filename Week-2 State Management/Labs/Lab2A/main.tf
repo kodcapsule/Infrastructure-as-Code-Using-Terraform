@@ -1,48 +1,34 @@
 
-# This Terraform configuration file sets up an AWS EC2 instance using the latest Amazon Linux 2023 AMI.
+# EC2 instance using the latest Amazon Linux 2023 AMI.
 
+data "aws_ami" "amazon_linux_2023" {
+  most_recent = true
+  owners      = ["amazon"]
 
+  filter {
+    name   = "name"
+    values = ["al2023-ami-*-x86_64"]
+  }
+}
 
+resource "aws_instance" "web" {
+  ami           = data.aws_ami.amazon_linux_2023.id
+  instance_type = var.instance_type
 
+  metadata_options {
+    http_tokens = "required" # enforce IMDSv2
+  }
 
-# data "aws_ami" "amazon_linux_2023" {
-#   most_recent = true
-#   owners      = ["amazon"]
+  root_block_device {
+    encrypted = true
+  }
 
-#   filter {
-#     name   = "name"
-#     values = ["al2023-ami-*-x86_64"]
-#   }
-# }
+  tags = {
+    Name = "Terraform-Lab-Instance"
+  }
+}
 
-
-
-
-# resource "aws_instance" "web" {
-#   ami           = data.aws_ami.amazon_linux_2023.id
-#   instance_type = var.instance_type
-
-#   tags = {
-#     Name = "Terraform-Lab-Instance"
-#   }
-# }
-
-
-# resource "aws_instance" "web-1" {
-#   ami           = data.aws_ami.amazon_linux_2023.id
-#   instance_type = var.instance_type
-
-#   tags = {
-#     Name = "Terraform-Lab-Instance-test"
-#   }
-# }
-
-
-
-
-
-
-# =================== S3 and DYnamoDb backend configuration ===================
+# =================== S3 and DynamoDB backend configuration ===================
 
 
 # aws s3 bucket to store the terraform state file
@@ -66,7 +52,7 @@ resource "aws_s3_bucket_versioning" "s3-bucket_ver" {
   }
 }
 
-resource "aws_s3_bucket_server_side_encryption_configuration" "name" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "s3_backend" {
   bucket = aws_s3_bucket.s3-backend.id
 
   rule {
@@ -79,7 +65,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "name" {
 }
 
 
-resource "aws_s3_bucket_public_access_block" "example" {
+resource "aws_s3_bucket_public_access_block" "s3_backend" {
   bucket                  = aws_s3_bucket.s3-backend.id
   block_public_acls       = true
   block_public_policy     = true

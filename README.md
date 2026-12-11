@@ -39,7 +39,7 @@ Whether you are a developer, DevOps engineer, or cloud architect, this series wi
 
 Before you begin, make sure you have the following installed and configured:
 
-- [Terraform CLI](https://developer.hashicorp.com/terraform/downloads) (v1.0+)
+- [Terraform CLI](https://developer.hashicorp.com/terraform/downloads) (v1.10+ — required for S3 native state locking)
 - [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html) configured with appropriate permissions
 - A code editor (e.g., [VS Code](https://code.visualstudio.com/) with the HashiCorp Terraform extension)
 - Basic understanding of cloud computing concepts (AWS recommended)
@@ -75,12 +75,12 @@ Before you begin, make sure you have the following installed and configured:
 **What You'll Learn:**
 - Deep dive into Terraform state and why it is critical
 - Local vs. remote state storage
-- Configuring an S3 backend with DynamoDB state locking
+- Configuring an S3 backend with state locking (DynamoDB in Lab 2A, S3 native `use_lockfile` in Lab 2B)
 - State commands: `terraform state list`, `mv`, `rm`, `pull`, `push`
 - Handling state drift and resolving conflicts
 
 **Key Concepts:**
-- Remote Backends (S3 + DynamoDB)
+- Remote Backends (S3 + DynamoDB locking, and S3 native locking with `use_lockfile`)
 - State Locking and Consistency
 - Importing existing infrastructure with `terraform import`
 - Sensitive data in state files
@@ -109,6 +109,8 @@ Before you begin, make sure you have the following installed and configured:
 ### Week 4 – CI/CD & Drift Detection
 
 📁 [`Week-4 CI-CD Drift Detection`](./Week-4%20CI-CD%20Drift%20Detection/)
+
+> **Labs live in separate repositories.** The Week 4 labs link out to [Terraform-CI-CD-Using-Github-Actions](https://github.com/kodcapsule/Terraform-CI-CD-Using-Github-Actions). This folder holds the slides and lab instructions.
 
 **What You'll Learn:**
 - Integrating Terraform into CI/CD pipelines (GitHub Actions)
@@ -152,13 +154,10 @@ Before you begin, make sure you have the following installed and configured:
 
 **Hands-On Labs:**
 
-1. **Lab 5.1 – Terraform Cloud Setup:** Create a free Terraform Cloud account, configure an organisation, link a VCS-connected workspace to this repository, and trigger a remote `plan` and `apply`.
+1. **Lab 5A – Terraform Cloud:** Set up an organisation and a VCS-driven workspace and run remote plans and applies. The lab code lives in [Cloud-Infrastructure-Automation-with-Terraform-Cloud-GitOps-Workflows](https://github.com/kodcapsule/Cloud-Infrastructure-Automation-with-Terraform-Cloud-GitOps-Workflows); see [`LAB5A`](./Week-5%20Terraform%20Cloud%20%26%20Spacelift/Labs/LAB5A/README.md).
+2. **Lab 5B – Spacelift:** Create a Spacelift account, connect a repository and deploy your first EC2 instance through a stack. See [`LAB5B`](./Week-5%20Terraform%20Cloud%20%26%20Spacelift/Labs/LAB5B/README.md).
 
-2. **Lab 5.2 – Remote State in Terraform Cloud:** Migrate local state to a Terraform Cloud workspace backend and observe cross-workspace state sharing using `terraform_remote_state`.
-
-3. **Lab 5.3 – Sentinel Policy Enforcement:** Write a Sentinel policy that prevents any EC2 instance from being provisioned with an instance type outside an approved list. Attach it to your Terraform Cloud workspace.
-
-4. **Lab 5.4 – Spacelift Stack:** Create a Spacelift account, connect this repository, and configure a Stack that mirrors your Terraform Cloud workspace — including drift detection and approval-gated applies.
+The Sentinel policy and backend snippets below are illustrative examples shown in the slides, not runnable lab code in this repository.
 
 **Terraform Cloud Backend Configuration:**
 ```hcl
@@ -218,13 +217,15 @@ main = rule {
 
 ## Getting Started
 
+Each lab is its own Terraform root module, so run Terraform from inside a lab folder (not from the repository root or a week folder).
+
 ```bash
 # 1. Clone the repository
 git clone https://github.com/kodcapsule/Infrastructure-as-Code-Using-Terraform.git
 cd Infrastructure-as-Code-Using-Terraform
 
-# 2. Navigate to any week's folder
-cd "Week-1 introduction to Iac With Terraform"
+# 2. Navigate to a lab folder
+cd "Week-1 introduction to Iac With Terraform/Labs/Lab1A"
 
 # 3. Initialize Terraform
 terraform init
@@ -239,7 +240,7 @@ terraform apply
 terraform destroy
 ```
 
-> ⚠️ **Important:** Always review `terraform plan` output carefully before running `terraform apply`. Destroying resources may result in data loss.
+> ⚠️ **Important:** Always review `terraform plan` output carefully before running `terraform apply`. Resources created in these labs cost money until you destroy them, and destroying resources may result in data loss.
 
 ---
 
@@ -247,17 +248,25 @@ terraform destroy
 
 ```
 Infrastructure-as-Code-Using-Terraform/
-│                 
-│
-├── Books/                          
-│
+├── Books/                                   # Reference reading
+├── Project/                                 # Capstone: 3-tier AWS architecture brief
 ├── Week-1 introduction to Iac With Terraform/
+│   ├── Assignment/
+│   ├── Labs/                                # Lab1A, LAB1B
+│   └── Slides/
 ├── Week-2 State Management/
+│   ├── Assignment/
+│   ├── Labs/                                # Lab2A, LAB2B
+│   └── Slides/
 ├── Week-3 Modules/
-├── Week-4 CI-CD Drift Detection/
+│   ├── Labs/                                # LAB3A, LAB3B, LAB3C
+│   └── Slides/
+├── Week-4 CI-CD Drift Detection/            # Labs link to an external repo
 ├── Week-5 Terraform Cloud & Spacelift/
-│
+├── .github/workflows/                       # CI: fmt, validate, security scan
+├── .pre-commit-config.yaml
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
