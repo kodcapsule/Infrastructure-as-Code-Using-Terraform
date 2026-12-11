@@ -284,7 +284,7 @@ Editable decks, rebuilt from the original PDFs with the corrections listed in th
 | 4 | [CI/CD, Drift Detection and Provider Auth](https://claude.ai/artifact/2FaHigE4WSQrt5XmzJ8XJz) · [Security in IaC Pipelines](https://claude.ai/artifact/CgJdMncGyRFg7SQNy4D3Qi) |
 | 5 | [HCP Terraform and Spacelift](https://claude.ai/artifact/Vh7PPfQohgSsb9N8M6oJ1T) |
 
-The original PDFs remain in each week's `Slides/` folder.
+PDF copies of every revised deck are in each week's `Slides/Revised/` folder (static renders of the decks above). The original PDFs remain untouched in each week's `Slides/` folder.
 
 ---
 
