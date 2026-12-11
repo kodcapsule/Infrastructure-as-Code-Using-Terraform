@@ -28,7 +28,7 @@ By completing this assignment you will be able to:
 Create a new Terraform project called `week2-assignment/` that provisions:
 
 1. An `aws_instance` resource using the latest Amazon Linux 2023 AMI (reuse the `data "aws_ami"` pattern from the labs)
-2. Two input variables: `region` (default `us-east-1`) and `instance_type` (default `t2.micro`)
+2. Two input variables: `region` (default `us-east-1`) and `instance_type` (default `t3.micro`)
 3. Two outputs: the instance's public IP and instance ID
 4. A `tags.Name` value that includes the environment name (e.g. `week2-assignment-dev`) — you'll parameterize this in Part 2
 

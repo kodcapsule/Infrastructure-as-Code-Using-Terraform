@@ -52,7 +52,7 @@ provider "aws" {
 
 ### 🧩 Step 3: Define Variables
 
-In your variables.tf  file, define two input variables,  region (defaulting to us-east-1) and  EC2 instance type (defaulting to t2.micro).
+In your variables.tf  file, define two input variables,  region (defaulting to us-east-1) and  EC2 instance type (defaulting to t3.micro).
 
 ```bash
 variable "region" {
@@ -60,7 +60,7 @@ variable "region" {
 }
 
 variable "instance_type" {
-  default = "t2.micro"
+  default = "t3.micro"
 }
 ```
 
@@ -88,6 +88,14 @@ Now define your EC2 instance in the main.tf file. The configuration below create
 resource "aws_instance" "web" {
   ami           = data.aws_ami.amazon_linux_2023.id
   instance_type = var.instance_type
+
+  metadata_options {
+    http_tokens = "required" # enforce IMDSv2
+  }
+
+  root_block_device {
+    encrypted = true
+  }
 
   tags = {
     Name = "Terraform-Lab-Instance"

@@ -219,7 +219,7 @@ Create a `terraform.tfvars` file in the project directory:
 
 ```hcl
 region        = "us-east-1"
-instance_type = "t2.micro"
+instance_type = "t3.micro"
 ```
 
 Then apply using the `-var-file` flag:

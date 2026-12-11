@@ -53,12 +53,12 @@ resource "aws_instance" "web-server" {
 
 # import {
 #   to = aws_s3_bucket.legacy
-#   id = "using-terrafrom-import"
+#   id = "using-terraform-import"
 # }
 
 
 # resource "aws_s3_bucket" "legacy" {
-#   bucket = "using-terrafrom-import"
+#   bucket = "using-terraform-import"
 # }
 
 
